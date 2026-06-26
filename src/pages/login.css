@@ -1,0 +1,273 @@
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:#020617;
+}
+
+
+/* whole login/register page */
+
+.login{
+
+  min-height:100vh;
+
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+
+  padding:40px 20px;
+
+  background:
+  radial-gradient(circle at top left,#312e81,transparent 35%),
+  radial-gradient(circle at bottom right,#0ea5e9,transparent 25%),
+  #020617;
+
+  color:white;
+
+}
+
+
+
+/* heading */
+
+.login h1{
+
+  width:100%;
+  max-width:600px;
+
+  font-size:50px;
+
+  line-height:1.2;
+
+  margin-bottom:35px;
+
+  text-align:center;
+
+  background:
+  linear-gradient(90deg,#22d3ee,#a855f7);
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+}
+
+
+
+/* inputs */
+
+.login input{
+
+  width:420px;
+  max-width:90vw;
+
+  height:58px;
+
+  margin:12px 0;
+
+  padding:0 22px;
+
+  border-radius:16px;
+
+  border:1px solid #334155;
+
+  outline:none;
+
+  background:#111827;
+
+  color:white;
+
+  font-size:17px;
+
+}
+
+
+
+.login input:focus{
+
+ border-color:#22d3ee;
+
+ box-shadow:0 0 20px #22d3ee55;
+
+}
+
+
+
+
+/* buttons */
+
+.login button{
+
+  width:230px;
+
+  height:55px;
+
+  margin-top:22px;
+
+  border:none;
+
+  border-radius:30px;
+
+  cursor:pointer;
+
+  font-size:17px;
+
+  font-weight:600;
+
+  color:white;
+
+
+  background:
+  linear-gradient(90deg,#06b6d4,#8b5cf6);
+
+  transition:.3s;
+
+}
+
+
+.login button:hover{
+
+ transform:translateY(-3px);
+
+ box-shadow:0 0 25px #8b5cf6;
+
+}
+
+
+
+/* create account link */
+
+.register-link{
+
+ color:#22d3ee;
+
+ cursor:pointer;
+
+ font-weight:bold;
+
+ margin-left:5px;
+
+}
+
+
+
+/* password rules */
+
+
+.password-box{
+
+ width:420px;
+
+ max-width:90vw;
+
+ margin-top:10px;
+
+ padding:18px;
+
+ border-radius:18px;
+
+
+ background:#111827;
+
+ border:1px solid #334155;
+
+}
+
+
+.password-box p{
+
+ margin:8px 0;
+
+ font-size:15px;
+
+}
+
+
+.valid{
+
+ color:#22c55e;
+
+}
+
+
+.invalid{
+
+ color:#94a3b8;
+
+}
+
+
+
+
+/* success message */
+
+.success-box{
+
+ width:420px;
+
+ max-width:90vw;
+
+ margin-top:25px;
+
+ padding:35px 25px;
+
+
+ border-radius:25px;
+
+
+ background:
+ rgba(34,197,94,.15);
+
+
+ border:1px solid #22c55e;
+
+
+ text-align:center;
+
+
+ box-shadow:0 0 35px #22c55e55;
+
+}
+
+
+
+
+.success-box h3{
+
+ color:#22c55e;
+
+ font-size:28px;
+
+ margin-bottom:15px;
+
+}
+
+
+
+.success-box p{
+
+ color:#d1fae5;
+
+ line-height:1.6;
+
+}
+
+
+
+/* success button fix */
+
+.success-box button{
+
+ width:180px;
+
+ margin-top:20px;
+
+
+ background:
+ linear-gradient(90deg,#22c55e,#16a34a);
+
+}
