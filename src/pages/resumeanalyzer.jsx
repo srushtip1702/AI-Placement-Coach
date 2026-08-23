@@ -1,7 +1,8 @@
-import {useState} from "react";
+import { useState } from "react";
 import "./resume.css";
 
-import {analyzeResume} from "../services/resumeService";
+import { analyzeResume } from "../services/resumeService";
+import { extractPDFText } from "../services/pdfServices";
 
 
 function ResumeAnalyzer(){
@@ -22,9 +23,18 @@ const [loading,setLoading]=useState(false);
 async function analyze(){
 
 
-if(!file || !role){
+if(!file){
 
-alert("Upload resume and enter role");
+alert("Please upload your resume");
+
+return;
+
+}
+
+
+if(!role){
+
+alert("Enter target role");
 
 return;
 
@@ -35,29 +45,44 @@ return;
 setLoading(true);
 
 
-
-const text =
-await file.text();
-
-
-
 try{
 
 
-const data =
-await analyzeResume(text,role);
+const resumeText = await extractPDFText(file);
 
 
 
-setResult(data);
+if(!resumeText){
+
+alert("Could not read resume");
+
+setLoading(false);
+
+return;
+
+}
+
+
+
+const response =
+await analyzeResume(
+resumeText,
+role
+);
+
+
+
+setResult(response);
 
 
 
 }
 
-catch(e){
+catch(error){
 
-alert(e.message);
+console.log(error);
+
+alert("Something went wrong while analyzing");
 
 }
 
@@ -66,8 +91,8 @@ alert(e.message);
 setLoading(false);
 
 
-}
 
+}
 
 
 
@@ -91,9 +116,22 @@ Resume ATS Analyzer 📄
 
 
 
+<p className="resume-subtitle">
+
+Check your resume score and improve your chances
+
+</p>
+
+
+
+
+
+
 <input
 
-placeholder="Target Role (eg. Data Analyst)"
+className="role-input"
+
+placeholder="Target Role (eg. Frontend Developer)"
 
 value={role}
 
@@ -105,15 +143,63 @@ onChange={(e)=>setRole(e.target.value)}
 
 
 
+
+<div className="upload-box">
+
+
+<label htmlFor="resumeUpload">
+
+
+📎 Upload Resume
+
+
+</label>
+
+
+
 <input
+
+id="resumeUpload"
 
 type="file"
 
-accept=".pdf,.txt"
+accept=".pdf"
 
-onChange={(e)=>setFile(e.target.files[0])}
+onChange={(e)=>{
+
+setFile(e.target.files[0]);
+
+}}
+
 
 />
+
+
+
+</div>
+
+
+
+
+
+
+
+
+{
+
+file &&
+
+<p className="file-name">
+
+Selected:
+{file.name}
+
+</p>
+
+}
+
+
+
 
 
 
@@ -123,11 +209,16 @@ onChange={(e)=>setFile(e.target.files[0])}
 
 
 {
+
 loading
+
 ?
-"Analyzing..."
+
+"Analyzing Resume..."
+
 :
-"Check ATS Score 🚀"
+
+"Generate ATS Score 🚀"
 
 }
 
@@ -139,8 +230,13 @@ loading
 
 
 
+
+
+
 {
+
 result &&
+
 
 
 <div className="report">
@@ -151,6 +247,7 @@ AI Resume Report
 </h2>
 
 
+
 <pre>
 
 {result}
@@ -158,10 +255,14 @@ AI Resume Report
 </pre>
 
 
+
 </div>
 
 
 }
+
+
+
 
 
 

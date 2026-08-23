@@ -16,7 +16,7 @@ return (
 <nav className="dash-nav">
 
 <h2>
-AI Placement Coach 🤖
+Lakshya AI 🤖
 </h2>
 
 
@@ -33,7 +33,7 @@ Logout
 
 
 <h1>
-Welcome To AI Placement Coach !
+Welcome To Lakshya AI !
 </h1>
 
 

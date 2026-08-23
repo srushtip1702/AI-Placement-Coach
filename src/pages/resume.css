@@ -1,14 +1,33 @@
 .resume-page{
 
+
 min-height:100vh;
 
-background:#020617;
 
-padding:50px;
+padding:50px 20px;
+
+
+background:
+
+
+radial-gradient(
+circle at top,
+#312e81,
+transparent 40%
+),
+
+#020617;
+
 
 color:white;
 
+
+font-family:"Segoe UI",sans-serif;
+
+
 }
+
+
 
 
 
@@ -17,19 +36,31 @@ color:white;
 
 max-width:850px;
 
+
 margin:auto;
 
-background:#0f172a;
+
+background:
+
+rgba(15,23,42,.85);
+
 
 padding:40px;
 
-border-radius:25px;
+
+border-radius:30px;
 
 
-box-shadow:0 0 40px #22d3ee33;
+border:1px solid #334155;
+
+
+box-shadow:
+
+0 0 40px #000;
 
 
 }
+
 
 
 
@@ -39,7 +70,12 @@ box-shadow:0 0 40px #22d3ee33;
 text-align:center;
 
 
-background:linear-gradient(
+font-size:42px;
+
+
+background:
+
+linear-gradient(
 90deg,
 #22d3ee,
 #a855f7
@@ -56,25 +92,148 @@ background:linear-gradient(
 
 
 
-.resume-box input{
+.resume-subtitle{
+
+
+text-align:center;
+
+color:#cbd5e1;
+
+margin-bottom:30px;
+
+
+}
+
+
+
+
+.role-input{
 
 
 width:100%;
 
-padding:15px;
 
-margin:15px 0;
+padding:16px;
+
 
 background:#020617;
 
+
 border:1px solid #334155;
 
+
 border-radius:15px;
+
 
 color:white;
 
 
+font-size:16px;
+
+
+outline:none;
+
+
 }
+
+
+
+
+
+.upload-box{
+
+
+margin-top:25px;
+
+
+height:130px;
+
+
+border:2px dashed #22d3ee;
+
+
+border-radius:25px;
+
+
+display:flex;
+
+
+align-items:center;
+
+
+justify-content:center;
+
+
+background:#0f172a;
+
+
+transition:.3s;
+
+
+}
+
+
+
+
+.upload-box:hover{
+
+
+box-shadow:
+
+0 0 25px #22d3ee55;
+
+
+}
+
+
+
+
+.upload-box label{
+
+
+cursor:pointer;
+
+
+font-size:20px;
+
+
+font-weight:bold;
+
+
+color:#22d3ee;
+
+
+}
+
+
+
+
+#resumeUpload{
+
+
+display:none;
+
+
+}
+
+
+
+
+
+.file-name{
+
+
+text-align:center;
+
+
+color:#a5f3fc;
+
+
+margin-top:15px;
+
+
+}
+
 
 
 
@@ -82,23 +241,45 @@ color:white;
 button{
 
 
-padding:15px 30px;
+width:100%;
+
+
+margin-top:25px;
+
+
+padding:16px;
+
 
 border:none;
 
+
 border-radius:30px;
 
-background:linear-gradient(
+
+cursor:pointer;
+
+
+font-size:17px;
+
+
+font-weight:bold;
+
+
+color:white;
+
+
+background:
+
+
+linear-gradient(
 90deg,
 #06b6d4,
 #8b5cf6
 );
 
-color:white;
 
-font-weight:bold;
 
-cursor:pointer;
+transition:.3s;
 
 
 }
@@ -106,16 +287,50 @@ cursor:pointer;
 
 
 
+button:hover{
+
+
+transform:translateY(-3px);
+
+
+box-shadow:
+
+0 0 30px #8b5cf6;
+
+
+}
+
+
+
+
+
 .report{
 
 
-margin-top:30px;
+margin-top:35px;
 
-background:#111827;
 
 padding:25px;
 
-border-radius:20px;
+
+border-radius:25px;
+
+
+background:#111827;
+
+
+border:1px solid #22d3ee;
+
+
+}
+
+
+
+
+.report h2{
+
+
+color:#22d3ee;
 
 
 }
@@ -124,11 +339,17 @@ border-radius:20px;
 
 .report pre{
 
+
 white-space:pre-wrap;
+
+
+font-family:inherit;
+
 
 line-height:1.7;
 
-color:#dbeafe;
+
+color:#e2e8f0;
 
 
 }

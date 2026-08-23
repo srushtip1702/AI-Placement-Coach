@@ -14,7 +14,7 @@ return (
 
 <nav>
 
-<h2>AI Placement Coach</h2>
+<h2>Lakshya AI</h2>
 
 <button onClick={()=>navigate("/login")}>
 Start Your Journey
